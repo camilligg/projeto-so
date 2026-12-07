@@ -11,7 +11,7 @@ int main(void) {
     pthread_t t_tela;
     int ids_carros[NUM_CARROS];
 
-    // inicializa semáforos e estado inicial da corrida 
+    // inicializa semaforos e estado inicial da corrida 
     semaforos_inicializar();
     jogo_inicializar();
     interface_configurar_terminal();
@@ -25,7 +25,7 @@ int main(void) {
         }
     }
 
-    // cria a thread de leitura de teclado e a thread de renderização 
+    // cria a thread de leitura de teclado e a thread de renderizacao 
     if (pthread_create(&t_entrada, NULL, thread_entrada, NULL) != 0) {
         perror("Erro ao criar thread de entrada");
         exit(EXIT_FAILURE);
@@ -37,7 +37,7 @@ int main(void) {
 
     // libera a largada, todas as threads de carro ficam bloqueadas em sem_largada 
     for (int i = 0; i < NUM_CARROS; i++) {
-        sem_post(&sem_largada);
+        sem_sinalizar(&sem_largada);
     }
 
     // aguarda o encerramento limpo de todas as threads 
@@ -47,7 +47,7 @@ int main(void) {
     pthread_join(t_entrada, NULL);
     pthread_join(t_tela, NULL);
 
-    // desenha o placar final, restaura o terminal e destrói os semáforos
+    // desenha o placar final, restaura o terminal e destroi os semaforos
     interface_desenhar();
     interface_restaurar_terminal();
     semaforos_destruir();

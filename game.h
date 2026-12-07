@@ -31,7 +31,7 @@ typedef struct {
     int pneus;                      
     int velocidade;                 
 
-    bool fazendo_pitstop;   // true se está no box
+    bool fazendo_pitstop;   // true se esta no box
     bool terminou;  // true se completou TOTAL_VOLTAS
 
     // controles do jogador
@@ -48,23 +48,27 @@ typedef struct {
     int vagas_pit_ocupadas;         
 } EstadoJogo;
 
-// VARIÁVEIS GLOBAIS E SEMAFOROS 
+// VARIAVEIS GLOBAIS E SEMAFOROS 
 extern EstadoJogo estado;
 
 extern sem_t sem_estado;            // semaforo binario, protege leitura/escrita em 'estado'
 extern sem_t sem_pitstop;           // semaforo contador - controla vagas do pit stop
 extern sem_t sem_largada;           // semaforo de barreira/sincronizacao - libera largada simultânea
 
-// PROTÓTIPOS: (threads.c) 
+// PROTOTIPOS: (threads.c) 
 void *thread_carro(void *arg);
 void *thread_entrada(void *arg);
 void *thread_tela(void *arg);
 
-// PROTÓTIPOS: (semaforos.c) 
+// PROTOTIPOS: (semaforos.c) 
 void semaforos_inicializar(void);
 void semaforos_destruir(void);
 
-// PROTÓTIPOS: (jogo.c e interface.c) 
+/* Operacoes seguras: repetem sem_wait em caso de EINTR. */
+void sem_esperar(sem_t *sem);
+void sem_sinalizar(sem_t *sem);
+
+// PROTOTIPOS: (jogo.c e interface.c) 
 void jogo_inicializar(void);
 void jogo_atualizar_carro(Carro *c);
 void jogo_executar_pitstop(Carro *c);
