@@ -1,16 +1,23 @@
-CC = gcc
-CFLAGS = -std=c11 -Wall -Wextra -Wpedantic -pthread -I..
-TARGET = test_semaforos
+CC      = gcc
+CFLAGS  = -Wall -Wextra -std=gnu11 -pthread
+LDFLAGS = -pthread
 
-.PHONY: all test clean
+TARGET  = corrida
+SRCS    = main.c threads.c semaforos.c jogo.c interface.c
+OBJS    = $(SRCS:.c=.o)
+
+.PHONY: all run clean
 
 all: $(TARGET)
 
-$(TARGET): test_semaforos.c ../semaforos.c ../game.h
-	$(CC) $(CFLAGS) test_semaforos.c ../semaforos.c -o $(TARGET)
+$(TARGET): $(OBJS)
+	$(CC) $(CFLAGS) -o $(TARGET) $(OBJS) $(LDFLAGS)
 
-test: $(TARGET)
+%.o: %.c game.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+run: $(TARGET)
 	./$(TARGET)
 
 clean:
-	rm -f $(TARGET)
+	rm -f $(OBJS) $(TARGET)
