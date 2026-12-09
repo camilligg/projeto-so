@@ -3,6 +3,10 @@
 #include <stdlib.h>
 #include "game.h"
 
+sem_t sem_estado;
+sem_t sem_pitstop;
+sem_t sem_largada;
+
 
 void semaforos_inicializar(void) {
     if (sem_init(&sem_estado, 0, 1) == -1) {
