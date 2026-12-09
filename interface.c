@@ -137,7 +137,7 @@ static void exibir_menu_inicial(void) {
     printf("\033[2J\033[H");
     printf("%s%s==========================================================================%s\n",
            COR_NEGRITO, COR_CIANO, COR_RESET);
-    printf("%s%s                  Copa do Semestre - SO os mais rapidos                   %s\n",
+    printf("%s%s                 Corrida de Threads - SO os mais rapidos                  %s\n",
            COR_NEGRITO, COR_CIANO, COR_RESET);
     printf("%s%s==========================================================================%s\n\n",
            COR_NEGRITO, COR_CIANO, COR_RESET);
@@ -242,7 +242,7 @@ void interface_desenhar(void) {
 
     printf("%s%s==========================================================================%s\033[K\n",
            COR_NEGRITO, COR_CIANO, COR_RESET);
-    printf("%s%s                  Copa do Semestre - SO os mais rapidos                   %s\033[K\n",
+    printf("%s%s                 Corrida de Threads - SO os mais rapidos                  %s\033[K\n",
            COR_NEGRITO, COR_CIANO, COR_RESET);
     printf("%s%s==========================================================================%s\033[K\n",
            COR_NEGRITO, COR_CIANO, COR_RESET);
